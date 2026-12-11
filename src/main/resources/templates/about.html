@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - LifeLink</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #b5122b;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        nav {
+            background: #850d20;
+            text-align: center;
+            padding: 14px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        h2 {
+            color: #b5122b;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: #b5122b;
+            font-weight: bold;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .feature {
+            background: #fff0f2;
+            padding: 20px;
+            border-radius: 9px;
+            border-left: 4px solid #b5122b;
+        }
+
+        .feature h3 {
+            color: #850d20;
+            margin-bottom: 8px;
+        }
+
+        footer {
+            background: #850d20;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 600px) {
+            nav a {
+                display: inline-block;
+                margin: 5px 8px;
+            }
+
+            header h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>About LifeLink</h1>
+    <p>Connecting Lives Through Blood Donation</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/donor-registration">Become a Donor</a>
+    <a href="/blood-request">Request Blood</a>
+    <a href="/contact">Contact Us</a>
+</nav>
+
+<div class="container">
+
+    <section class="section">
+        <h2>Who We Are</h2>
+
+        <p>
+            <span class="highlight">LifeLink</span> is a Blood Bank
+            Management System designed to connect blood donors,
+            patients, hospitals and blood bank administrators.
+            Our goal is to make blood donation management easier,
+            faster and more organized.
+        </p>
+
+        <p>
+            Through our system, donors can register themselves,
+            patients can submit blood requests, and administrators
+            can manage donors, hospitals, donations, blood stock
+            and blood issues from one platform.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2>Our Mission</h2>
+
+        <p>
+            Our mission is to support people in need of blood by
+            providing an organized platform for managing blood
+            donations and requests. We aim to make the process
+            simple, accessible and efficient.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2>Our Vision</h2>
+
+        <p>
+            Our vision is to contribute to a community where
+            voluntary blood donation is encouraged and people
+            can connect with blood bank services more easily.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2>What LifeLink Offers</h2>
+
+        <div class="features">
+
+            <div class="feature">
+                <h3>Donor Management</h3>
+                <p>Register and manage blood donor information.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Blood Requests</h3>
+                <p>Submit and manage patient blood requests.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Blood Stock</h3>
+                <p>Monitor available blood units by blood group.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Hospital Management</h3>
+                <p>Maintain hospital records and contact details.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Donation Management</h3>
+                <p>Manage and track blood donation records.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Blood Issue Management</h3>
+                <p>Manage blood issuance against approved requests.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Why Blood Donation Matters</h2>
+
+        <p>
+            Blood donation plays an important role in helping
+            patients who need blood during medical treatment,
+            accidents and emergencies. Every eligible donor
+            can make a meaningful difference.
+        </p>
+
+        <p>
+            Join LifeLink and become part of a community that
+            supports blood donation and helps connect people
+            with blood bank services.
+        </p>
+    </section>
+
+</div>
+
+<footer>
+    <p>© 2026 LifeLink Blood Bank Management System</p>
+    <p>Connecting Lives Through Blood Donation</p>
+</footer>
+
+</body>
+</html>

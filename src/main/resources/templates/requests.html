@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeLink Blood Request Management</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f4f7fb;color:#333}
+header{background:#b5122b;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
+header a{color:white;text-decoration:none;background:#8e0e22;padding:10px 18px;border-radius:6px}
+.container{max-width:1200px;margin:30px auto;padding:0 18px}
+h1{color:#b5122b;text-align:center}
+.subtitle{text-align:center;color:#777;margin-bottom:25px}
+.panel{background:white;padding:25px;border-radius:12px;box-shadow:0 3px 14px #00000010;margin-bottom:25px}
+h2{color:#b5122b;margin-top:0}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:14px;background:white}
+button,.btn{border:0;background:#b5122b;color:white;padding:11px 18px;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:#8e0e22}
+.search{display:flex;gap:10px;margin-bottom:18px}
+.search input{flex:1}
+table{width:100%;border-collapse:collapse;min-width:1050px}
+th{background:#b5122b;color:white}
+th,td{padding:12px;border-bottom:1px solid #eee;text-align:left}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.delete{background:#555}
+.table-wrap{overflow-x:auto}
+.edit-form{display:grid;grid-template-columns:repeat(2,minmax(120px,1fr));gap:8px}
+.error{background:#ffe5e5;color:#a00000;padding:12px;border-radius:6px;margin-bottom:15px}
+footer{text-align:center;color:#777;padding:20px}
+@media(max-width:600px){.form-grid,.edit-form{grid-template-columns:1fr}.search{flex-wrap:wrap}header{padding:16px 4%}}
+</style>
+</head>
+<body>
+<header>
+<h2>🩸 LifeLink Blood Requests</h2>
+<a href="/admin-login">Back to Dashboard</a>
+</header>
+
+<div class="container">
+<h1>Blood Request Management</h1>
+<p class="subtitle">Manage patient blood requests and their status.</p>
+
+<div class="panel">
+<h2>➕ Add New Blood Request</h2>
+<div th:if="${error}" class="error" th:text="${error}"></div>
+<form action="/admin/requests/add" method="post">
+<div class="form-grid">
+<input type="text" name="patientName" placeholder="Patient Name" required maxlength="100">
+
+<select name="hospitalId" required>
+<option value="">Select Hospital</option>
+<option th:each="h : ${hospitals}" th:value="${h.id}" th:text="${h.name}"></option>
+</select>
+
+<select name="bloodGroupId" required>
+<option value="">Select Blood Group</option>
+<option th:each="b : ${bloodGroups}" th:value="${b.id}" th:text="${b.name}"></option>
+</select>
+
+<input type="number" name="unitsRequired" placeholder="Units Required" min="1" required>
+
+<select name="urgency" required>
+<option value="">Select Urgency</option>
+<option value="Normal">Normal</option>
+<option value="Urgent">Urgent</option>
+<option value="Emergency">Emergency</option>
+</select>
+
+<input type="text" name="contactPhone" placeholder="Contact Phone" required maxlength="20">
+</div>
+<br>
+<button type="submit">Submit Blood Request</button>
+</form>
+</div>
+
+<div class="panel">
+<h2>📋 Blood Request Records</h2>
+<form action="/admin/requests/search" method="get" class="search">
+<input type="text" name="keyword" placeholder="Search patient, phone, hospital or blood group..." th:value="${keyword}">
+<button type="submit">Search</button>
+<a href="/admin/requests" class="btn">Refresh</a>
+</form>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Patient</th>
+<th>Hospital</th>
+<th>Blood Group</th>
+<th>Units</th>
+<th>Urgency</th>
+<th>Date</th>
+<th>Status</th>
+<th>Phone</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr th:each="r : ${requests}">
+<td th:text="${r.id}"></td>
+<td th:text="${r.patient}"></td>
+<td th:text="${r.hospital}"></td>
+<td th:text="${r.bloodGroup}"></td>
+<td th:text="${r.units}"></td>
+<td th:text="${r.urgency}"></td>
+<td th:text="${r.date}"></td>
+<td th:text="${r.status}"></td>
+<td th:text="${r.phone}"></td>
+<td>
+<div class="actions">
+<button type="button" th:attr="onclick=|document.getElementById('edit-${r.id}').style.display='block'|">Edit</button>
+<form th:action="@{/admin/requests/delete/{id}(id=${r.id})}" method="post" onsubmit="return confirm('Delete this blood request?');">
+<button type="submit" class="delete">Delete</button>
+</form>
+</div>
+
+<div th:id="'edit-' + ${r.id}" style="display:none;margin-top:10px">
+<form th:action="@{/admin/requests/update/{id}(id=${r.id})}" method="post" class="edit-form">
+
+<input name="patientName" th:value="${r.patient}" required placeholder="Patient Name">
+
+<select name="hospitalId" required>
+<option th:each="h : ${hospitals}" th:value="${h.id}" th:text="${h.name}" th:selected="${h.name == r.hospital}"></option>
+</select>
+
+<select name="bloodGroupId" required>
+<option th:each="b : ${bloodGroups}" th:value="${b.id}" th:text="${b.name}" th:selected="${b.name == r.bloodGroup}"></option>
+</select>
+
+<input type="number" name="unitsRequired" th:value="${r.units}" min="1" required>
+
+<select name="urgency" required>
+<option value="Normal" th:selected="${r.urgency == 'Normal'}">Normal</option>
+<option value="Urgent" th:selected="${r.urgency == 'Urgent'}">Urgent</option>
+<option value="Emergency" th:selected="${r.urgency == 'Emergency'}">Emergency</option>
+</select>
+
+<select name="status" required>
+<option value="Pending" th:selected="${r.status == 'Pending'}">Pending</option>
+<option value="Approved" th:selected="${r.status == 'Approved'}">Approved</option>
+<option value="Fulfilled" th:selected="${r.status == 'Fulfilled'}">Fulfilled</option>
+<option value="Cancelled" th:selected="${r.status == 'Cancelled'}">Cancelled</option>
+</select>
+
+<input name="contactPhone" th:value="${r.phone}" required placeholder="Contact Phone">
+
+<button type="submit">Save Changes</button>
+</form>
+</div>
+</td>
+</tr>
+
+<tr th:if="${#lists.isEmpty(requests)}">
+<td colspan="10" style="text-align:center;padding:25px">No blood requests found.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<footer>© 2026 LifeLink Blood Bank Management System</footer>
+</body>
+</html>

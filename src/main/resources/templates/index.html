@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeLink - Blood Bank Management System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffafa;
+            color: #333;
+        }
+
+        header {
+            background: #a80000;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 29px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #ffcccc;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffcccc;
+        }
+
+        .hero {
+            min-height: 510px;
+            padding: 90px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 35px;
+            background: linear-gradient(120deg, #fff0f0, #ffffff);
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #a80000;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .hero-image {
+            font-size: 150px;
+            text-align: center;
+            min-width: 220px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 5px;
+            transition: 0.3s;
+        }
+
+        .btn-red {
+            background: #a80000;
+            color: white;
+        }
+
+        .btn-red:hover {
+            background: #780000;
+        }
+
+        .btn-outline {
+            border: 2px solid #a80000;
+            color: #a80000;
+        }
+
+        .btn-outline:hover {
+            background: #a80000;
+            color: white;
+        }
+
+        .section {
+            padding: 65px 7%;
+            text-align: center;
+        }
+
+        .section h2 {
+            color: #a80000;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: #666;
+            margin-bottom: 35px;
+            font-size: 16px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #ddd;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card .icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #a80000;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .about {
+            background: #fff0f0;
+        }
+
+        footer {
+            background: #252525;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            line-height: 1.8;
+        }
+
+        footer a {
+            color: #ffaaaa;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        @media(max-width: 750px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                text-align: center;
+                flex-direction: column;
+                padding: 60px 6%;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .hero-image {
+                font-size: 100px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Life<span>Link</span> 🩸</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/donor-registration">Become a Donor</a>
+        <a href="/blood-request">Request Blood</a>
+        <a href="/about">About Us</a>
+        <a href="/contact">Contact Us</a>
+        <a href="/admin-login">Admin Login</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Donate Blood, Save Lives</h1>
+
+        <p>
+            Every drop of blood matters. LifeLink connects blood donors
+            with people in need. Join our mission and help save lives
+            through the power of blood donation.
+        </p>
+
+        <a href="/donor-registration" class="btn btn-red">
+            Become a Donor
+        </a>
+
+        <a href="/blood-request" class="btn btn-outline">
+            Request Blood
+        </a>
+    </div>
+
+    <div class="hero-image">🩸</div>
+</section>
+
+<section class="section">
+    <h2>How Can We Help You?</h2>
+
+    <p class="section-description">
+        Choose an option and become part of our life-saving mission.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">❤️</div>
+            <h3>Become a Donor</h3>
+            <p>Register yourself as a blood donor and help patients in need.</p>
+            <a href="/donor-registration" class="btn btn-red">Register Now</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🩸</div>
+            <h3>Request Blood</h3>
+            <p>Submit a blood request when you or someone needs blood.</p>
+            <a href="/blood-request" class="btn btn-red">Request Now</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏥</div>
+            <h3>Our Mission</h3>
+            <p>We aim to connect donors, hospitals and patients through one platform.</p>
+            <a href="/about" class="btn btn-outline">Learn More</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">📞</div>
+            <h3>Contact Us</h3>
+            <p>Have questions? Visit our contact page to get in touch.</p>
+            <a href="/contact" class="btn btn-outline">Contact Us</a>
+        </div>
+
+    </div>
+</section>
+
+<section class="section about">
+    <h2>About LifeLink</h2>
+
+    <p class="section-description">
+        LifeLink is a Blood Bank Management System designed to make
+        blood donation and blood requests easier to manage.
+        Our goal is to help connect donors, hospitals and patients
+        through a simple and organized platform.
+    </p>
+
+    <a href="/about" class="btn btn-red">Read More About Us</a>
+</section>
+
+<footer>
+    <h3>LifeLink - Blood Bank Management System</h3>
+    <p>Donate Blood. Save Lives. Be Someone's Hope.</p>
+
+    <p>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+    </p>
+
+    <p>© 2026 LifeLink. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

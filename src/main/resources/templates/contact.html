@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - LifeLink</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #333;
+        }
+        nav {
+            background: #a80000;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        nav h2 { color: white; margin: 0; }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+            font-weight: bold;
+        }
+        .hero {
+            background: linear-gradient(135deg, #a80000, #e53935);
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+        .hero h1 { font-size: 38px; margin: 0 0 12px; }
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        .card h2 { color: #b00000; }
+        .card p { line-height: 1.7; }
+        .message {
+            background: white;
+            padding: 30px;
+            margin-top: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        footer {
+            background: #292929;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+        @media(max-width: 600px) {
+            nav { gap: 15px; }
+            nav a { margin: 0 8px 0 0; }
+            .hero h1 { font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <h2>LifeLink</h2>
+    <div>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/about}">About Us</a>
+        <a th:href="@{/contact}">Contact Us</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>Contact Us</h1>
+    <p>We are here to help you. Get in touch with LifeLink.</p>
+</section>
+
+<div class="container">
+    <div class="contact-grid">
+        <div class="card">
+            <h2>📍 Address</h2>
+            <p>LifeLink Blood Bank Management System<br>Gujranwala, Pakistan</p>
+        </div>
+
+        <div class="card">
+            <h2>📞 Phone</h2>
+            <p>+92 300 1234567</p>
+        </div>
+
+        <div class="card">
+            <h2>✉ Email</h2>
+            <p>support@lifelink.example</p>
+        </div>
+    </div>
+
+    <div class="message">
+        <h2>Need Blood or Want to Donate?</h2>
+        <p>Use our online forms to register as a donor or submit a blood request.</p>
+        <p>
+            <a th:href="@{/donor-registration}">Become a Donor</a>
+            &nbsp; | &nbsp;
+            <a th:href="@{/blood-request}">Request Blood</a>
+        </p>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 LifeLink Blood Bank Management System. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Blood - LifeLink</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        header {
+            background: #b5122b;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        nav {
+            background: #850d20;
+            padding: 13px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 35px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #b5122b;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 14px 0 7px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        button {
+            width: 100%;
+            background: #b5122b;
+            color: white;
+            border: none;
+            padding: 14px;
+            margin-top: 22px;
+            border-radius: 6px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #850d20;
+        }
+
+        .message {
+            background: #fce8eb;
+            color: #850d20;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>LifeLink - Blood Bank Management System</h1>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/donor-registration">Become a Donor</a>
+    <a href="/admin-login">Admin Login</a>
+</nav>
+
+<div class="container">
+
+    <h2>Request Blood</h2>
+
+    <p class="description">
+        Fill out this form to request blood for a patient.
+    </p>
+
+    <div class="message" th:if="${message}" th:text="${message}"></div>
+
+    <form action="/blood-request" method="post">
+
+        <label>Patient Name</label>
+        <input type="text" name="patientName" required maxlength="100">
+
+        <label>Hospital</label>
+        <select name="hospitalId" required>
+            <option value="">Select Hospital</option>
+            <option th:each="hospital : ${hospitals}"
+                    th:value="${hospital.HospitalID}"
+                    th:text="${hospital.HospitalName}">
+            </option>
+        </select>
+
+        <label>Blood Group</label>
+        <select name="bloodGroupId" required>
+            <option value="">Select Blood Group</option>
+            <option th:each="group : ${bloodGroups}"
+                    th:value="${group.BloodGroupID}"
+                    th:text="${group.BloodGroupName}">
+            </option>
+        </select>
+
+        <label>Units Required</label>
+        <input type="number" name="unitsRequired"
+               min="1" max="100" required>
+
+        <label>Urgency</label>
+        <select name="urgency" required>
+            <option value="">Select Urgency</option>
+            <option value="Normal">Normal</option>
+            <option value="Urgent">Urgent</option>
+            <option value="Emergency">Emergency</option>
+        </select>
+
+        <label>Contact Phone</label>
+        <input type="tel" name="contactPhone"
+               maxlength="20" required>
+
+        <button type="submit">Submit Blood Request</button>
+
+    </form>
+
+</div>
+
+<footer>
+    © 2026 LifeLink Blood Bank Management System
+</footer>
+
+</body>
+</html>

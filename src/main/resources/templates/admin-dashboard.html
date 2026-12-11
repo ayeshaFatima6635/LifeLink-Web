@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeLink Admin Dashboard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f7fb;color:#333}
+header{background:#b5122b;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+header h2{font-size:25px}
+header a{color:white;text-decoration:none;background:#8e0e22;padding:10px 20px;border-radius:7px}
+.welcome{text-align:center;padding:40px 15px 25px}
+.welcome h1{color:#b5122b;margin-bottom:10px;font-size:30px}
+.welcome p{color:#666;font-size:16px}
+.container{max-width:1050px;margin:20px auto 50px;padding:0 20px}
+.modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
+.card{background:white;padding:30px 20px;border-radius:14px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.07);transition:.3s;border-top:4px solid #b5122b}
+.card:hover{transform:translateY(-5px);box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.icon{font-size:38px;margin-bottom:15px}
+.card h3{color:#b5122b;margin-bottom:12px;font-size:20px}
+.card p{color:#777;font-size:14px;margin-bottom:20px;line-height:1.5}
+.card a{display:inline-block;background:#b5122b;color:white;text-decoration:none;padding:11px 22px;border-radius:7px;font-size:14px}
+.card a:hover{background:#8e0e22}
+footer{text-align:center;padding:20px;color:#777;font-size:13px}
+@media(max-width:600px){.modules{grid-template-columns:1fr}header{padding:18px 5%}header h2{font-size:20px}}
+</style>
+</head>
+<body>
+<header>
+<h2>❤️ LifeLink Admin</h2>
+<a href="/">Logout</a>
+</header>
+<section class="welcome">
+<h1>Welcome, <span th:text="${adminName}">Admin</span>!</h1>
+<p>Manage LifeLink Blood Bank Management System</p>
+</section>
+<div class="container">
+<div class="modules">
+<div class="card">
+<div class="icon">🩸</div>
+<h3>Donor Management</h3>
+<p>Add, search and manage blood donors.</p>
+<a href="/admin/donors">Open Module</a>
+</div>
+<div class="card">
+<div class="icon">🏥</div>
+<h3>Hospital Management</h3>
+<p>Manage registered hospitals and their details.</p>
+<a href="/admin/hospitals">Open Module</a>
+</div>
+<div class="card">
+<div class="icon">📋</div>
+<h3>Blood Request Management</h3>
+<p>View and manage patient blood requests.</p>
+<a href="/admin/requests">Open Module</a>
+</div>
+<div class="card">
+<div class="icon">💉</div>
+<h3>Donation Management</h3>
+<p>Manage blood donations and donation records.</p>
+<a href="/admin/donations">Open Module</a>
+</div>
+<div class="card">
+<div class="icon">🧪</div>
+<h3>Blood Stock Management</h3>
+<p>Monitor available blood groups and stock units.</p>
+<a href="/admin/stock">Open Module</a>
+</div>
+<div class="card">
+<div class="icon">📦</div>
+<h3>Blood Issue Management</h3>
+<p>Manage blood issue records and requests.</p>
+<a href="/admin/issues">Open Module</a>
+</div>
+</div>
+</div>
+<footer>© 2026 LifeLink Blood Bank Management System. All Rights Reserved.</footer>
+</body>
+</html>

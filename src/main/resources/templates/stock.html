@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>LifeLink - Blood Stock Management</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+        }
+        header {
+            background: #a80000;
+            color: white;
+            padding: 20px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header a { color: white; text-decoration: none; }
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        .summary {
+            background: white;
+            padding: 22px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+        .summary h2 { margin: 0 0 10px; color: #a80000; }
+        .summary strong { font-size: 28px; }
+        .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+        input, select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin: 5px;
+        }
+        button {
+            padding: 10px 16px;
+            background: #a80000;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover { background: #780000; }
+        .refresh { background: #555; text-decoration: none; color: white; padding: 10px 16px; border-radius: 5px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 13px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background: #a80000; color: white; }
+        .actions form { display: inline-block; }
+        .subtract { background: #555; }
+        @media(max-width: 700px) {
+            header { padding: 15px; }
+            table { font-size: 12px; }
+            th, td { padding: 7px; }
+            .panel { overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>LifeLink - Blood Stock Management</h2>
+    <a href="/admin-login">Back to Dashboard</a>
+</header>
+
+<div class="container">
+
+    <div class="summary">
+        <h2>Total Available Blood Units</h2>
+        <strong th:text="${totalUnits}">0</strong>
+        <p>Units available across all blood groups</p>
+    </div>
+
+    <div class="panel">
+        <h3>Search Blood Stock</h3>
+        <form action="/admin/stock/search" method="get">
+            <input type="text" name="keyword" placeholder="Enter blood group (e.g. A+)"
+                   th:value="${keyword}">
+            <button type="submit">Search</button>
+            <a class="refresh" href="/admin/stock">Refresh</a>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h3>Available Blood Stock</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Stock ID</th>
+                    <th>Blood Group</th>
+                    <th>Available Units</th>
+                    <th>Last Updated</th>
+                    <th>Manage Stock</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="stock : ${stocks}">
+                    <td th:text="${stock.id}"></td>
+                    <td th:text="${stock.bloodGroup}"></td>
+                    <td th:text="${stock.units}"></td>
+                    <td th:text="${stock.lastUpdated}"></td>
+                    <td class="actions">
+                        <form th:action="@{'/admin/stock/update/' + ${stock.id}}" method="post">
+                            <input type="number" name="units" min="1" placeholder="Units" required>
+                            <button type="submit" name="action" value="add">Add</button>
+                            <button type="submit" name="action" value="subtract" class="subtract">Subtract</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(stocks)}">
+                    <td colspan="5">No blood stock records found.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+</body>
+</html>

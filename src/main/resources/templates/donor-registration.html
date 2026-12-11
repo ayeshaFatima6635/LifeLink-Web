@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeLink - Donor Registration</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff5f5;
+            color: #333;
+        }
+
+        header {
+            background: #a80000;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header h2 { margin: 0; }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .form-box {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #ddd;
+        }
+
+        h1 {
+            color: #a80000;
+            text-align: center;
+        }
+
+        .description {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #a80000;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover { background: #780000; }
+
+        .message {
+            text-align: center;
+            color: #a80000;
+            margin-top: 15px;
+        }
+
+        footer {
+            background: #252525;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 600px) {
+            .form-box { padding: 22px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>LifeLink 🩸</h2>
+    <a href="/">Back to Home</a>
+</header>
+
+<div class="container">
+    <div class="form-box">
+
+        <h1>Become a Blood Donor</h1>
+
+        <p class="description">
+            Register yourself and become someone's hope.
+            Your donation can save a life!
+        </p>
+
+        <form action="/donor-registration" method="post">
+
+            <label>Full Name</label>
+            <input type="text" name="fullName"
+                   placeholder="Enter your full name"
+                   maxlength="100" required>
+
+            <label>Age</label>
+            <input type="number" name="age"
+                   min="18" max="65"
+                   placeholder="Enter your age" required>
+
+            <label>Gender</label>
+            <select name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Phone Number</label>
+            <input type="tel" name="phone"
+                   placeholder="Enter your phone number"
+                   maxlength="20" required>
+
+            <label>City</label>
+            <input type="text" name="city"
+                   placeholder="Enter your city"
+                   maxlength="50" required>
+
+            <label>Blood Group</label>
+            <select name="bloodGroup" required>
+                <option value="">Select Blood Group</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+            </select>
+
+            <label>Last Donation Date (Optional)</label>
+            <input type="date" name="lastDonationDate">
+
+            <button type="submit">Register as Donor</button>
+
+        </form>
+
+        <p class="message" th:if="${message}" th:text="${message}"></p>
+
+    </div>
+</div>
+
+<footer>
+    <p>LifeLink - Donate Blood, Save Lives.</p>
+    <p>© 2026 LifeLink. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
